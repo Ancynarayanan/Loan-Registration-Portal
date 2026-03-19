@@ -1,0 +1,231 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+
+<style>
+@page {
+    size: A4;
+    margin: 12mm;
+}
+
+
+.loan-page {
+    page-break-after: always;
+}
+
+.loan-page:last-child {
+    page-break-after: auto;
+}
+
+body {
+    font-family: "Times New Roman", serif;
+    font-size: 16px;
+}
+
+/* Header */
+.header {
+    text-align: center;
+    margin-bottom: 10px;
+}
+.header img {
+    height: 50px;
+}
+.header h1 {
+    margin: 3px 0;
+    font-size: 18px;
+}
+.header h3 {
+    margin: 0;
+    font-size: 13px;
+}
+
+/* Box */
+.box {
+    border: 1px solid #000;
+    padding: 6px;
+    margin-bottom: 6px;
+}
+
+/* Tables */
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.details td {
+    border: 1px solid #000;
+    padding: 6px;
+    vertical-align: middle;
+}
+
+.label {
+    font-weight: bold;
+    width: 20%;
+}
+
+.value {
+    width: 30%;
+}
+
+/* Section title */
+.section-title {
+    font-weight: bold;
+    text-align: center;
+    margin-bottom: 5px;
+    text-decoration: underline;
+}
+
+/* Expense */
+.expense-table td {
+    border: 1px solid #000;
+    padding: 6px;
+}
+
+/* Summary */
+.summary td {
+    border: 1px solid #000;
+    padding: 6px;
+
+}
+
+/* Footer */
+.footer td {
+    padding-top: 20px;
+}
+</style>
+</head>
+
+<body>
+{% for loan in loans %}
+<div class="loan-page">
+
+
+<!-- HEADER -->
+<div class="header">
+    <img src="{% static 'images/logo.png' %}">
+    <h1>PRINCE GROUP</h1>
+    <h3>Branch: {{ loan.sub_register_office }}</h3>
+</div>
+
+<!-- STATUS -->
+<div class="box">
+    <strong>Status:</strong> {{ loan.status }}
+</div>
+
+<!-- DETAILS -->
+<table class="details">
+<tr>
+    <td class="label">Name</td>
+    <td class="value">{{ loan.name }}</td>
+    <td class="label">Date</td>
+    <td class="value">{{ loan.date }}</td>
+</tr>
+<tr>
+    <td class="label">Bank</td>
+    <td class="value">{{ loan.bank_name }}</td>
+    <td class="label">Loan Type</td>
+    <td class="value">{{ loan.loan_type }}</td>
+</tr>
+<tr>
+
+    <td class="label">Mobile</td>
+    <td class="value">{{ loan.mobile }}</td>
+     <td class="label">Document</td>
+    <td class="value">{{ loan.document_type }}</td>
+</tr>
+<tr>
+
+    <td class="label">Witness 1</td>
+    <td class="value">{{ loan.witness1 }}</td>
+     <td class="label">Witness 2</td>
+    <td class="value">{{ loan.witness2 }}</td>
+
+</tr>
+<tr>
+     <td class="label">Loan Amount</td>
+    <td class="value">{{ loan.loan_amount }}</td>
+    <td class="label">Fees Amount</td>
+    <td class="value">{{ loan.fees_amount }}</td>
+
+</tr>
+</table>
+
+<br>
+
+<!-- EXPENSES -->
+<table>
+<tr>
+
+<td width="50%" valign="top">
+<div class="box">
+<div class="section-title">Registration & Expenses</div>
+<table class="expense-table">
+<tr><td>Reg Fees:</td><td>{{ loan.reg_fees }}</td></tr>
+<tr><td>OA Fees:</td><td>{{ loan.oa_fees }}</td></tr>
+<tr><td>Print:</td><td>{{ loan.print_fee }}</td></tr>
+<tr><td>Office Print:</td><td>{{ loan.office_print }}</td></tr>
+<tr><td>Other Expenses:</td><td>{{ loan.other_expense }}</td></tr>
+<tr><td><b>Total Amount : </b></td><td><b>{{ loan.total_amount }}</b></td></tr>
+<tr><td colspan="2">Online : {{ loan.online }} | Offline : {{ loan.offline }}</td></tr>
+</table>
+</div>
+</td>
+
+<td width="50%" valign="top">
+<div class="box">
+<div class="section-title">E-Payment</div>
+<table class="expense-table">
+<tr><td>Stamp:</td><td>{{ loan.stamp }}</td></tr>
+<tr><td>Fees:</td><td>{{ loan.fees }}</td></tr>
+<tr><td>COM:</td><td>{{ loan.com }}</td></tr>
+<tr><td>CD:</td><td>{{ loan.cd }}</td></tr>
+<tr><td>DW:</td><td>{{ loan.dw }}</td></tr>
+<tr><td><b>Total E-Payment :</b></td><td><b>{{ loan.total_epayment }}</b></td></tr>
+</table>
+</div>
+</td>
+
+</tr>
+</table>
+
+<br>
+
+<!-- SUMMARY -->
+<table class="summary">
+
+    <tr>
+        <td><strong>Fees Amount : </strong>{{ loan.fees_amount }}</td>
+        <td><strong>Today Expense : </strong>{{ loan.today_expense }}</td>
+        <td><strong>Total : </strong>{{ loan.total_balance_amount }}</td>
+</tr>
+
+<tr>
+    <td><strong>Old Balance : </strong>{{ loan.old_balance }}</td>
+    <td><strong>Today Balance : </strong>{{ loan.today_balance }}</td>
+    <td><strong>Balance : </strong>{{ loan.closing_balance }}</td>
+</tr>
+    <tr>
+        <td><strong>Today : </strong>{{ loan.office_today_amount }}</td>
+        <td><strong>Total : </strong>{{ loan.office_total_amount }}</td>
+        <td><strong>Office Balance : </strong>{{ loan.office_balance }}</td>
+</tr>
+
+</table>
+    <br>
+    <tr> <td><strong>Old Balance Reason :</strong> {{  loan.old_balance_reason  }}</td></tr>
+
+<!-- FOOTER -->
+<table class="footer">
+<tr>
+<td width="50%"><strong> Prepared By : </strong>{{ loan.prepared_by }}</td>
+    <td width="50%" align="right"><strong>Signature : </strong>{{ loan.signature }}</td>
+</tr>
+</table>
+
+
+</div>
+{% endfor %}
+</body>
+</html>

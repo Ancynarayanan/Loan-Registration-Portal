@@ -1,0 +1,372 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en" xmlns="http://www.w3.org/1999/html">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+
+<link rel="icon" href="{% static 'images/logo.png' %}">
+
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+ <link rel="stylesheet" href="{% static 'finance/style.css' %}">
+
+</head>
+<body>
+<form method="POST" action="{% url 'loan_form' %}">
+{% csrf_token %}
+
+<div class="page">
+
+    <div class="logo">
+        <img src="{% static 'images/logo.png' %}" alt="Logo">
+    </div>
+
+
+    <h1>PRINCE GROUP</h1>
+
+    <div class="row mb-3">
+        <div class="col-md-8">
+          <label><b>Bank Name:</b></label>
+<input type="text"
+       class="form-control mb-2"
+       name="bank_name"
+       placeholder="Enter Bank Name"
+       required>
+
+            <label><b>Loan Type:</b></label>
+            <input type="text" class="form-control" name="loan_type">
+        </div>
+        <div class="col-md-4">
+            <label><b>Date:</b></label>
+            <input type="date" class="form-control mb-2" name="date" required>
+            <div class="status-box">
+                <div class="form-check"><input class="form-check-input" type="radio" name="status" value="Finished"><label class="form-check-label">Finished</label></div>
+                <div class="form-check"><input class="form-check-input" type="radio" name="status" value="Pending"><label class="form-check-label">Pending</label></div>
+                <div class="form-check"><input class="form-check-input" type="radio" name="status" value="Credited"><label class="form-check-label">Credited</label></div>
+            </div>
+        </div>
+    </div>
+
+    <table class="table">
+        <tr>
+            <td style="width:35%;">Name:</td>
+            <td><input type="text" class="form-control" name="name" required></td>
+        </tr>
+        <tr>
+            <td>Sub Register Office:</td>
+            <td>
+                <select class="form-select" name="sub_register_office" required>
+                    <option value="">Select Branch</option>
+                    <option>Kollemcode</option>
+                    <option>Palugal</option>
+                    <option>Arumanai</option>
+                    <option>Marthandam</option>
+                    <option>Thiruvattar</option>
+                    <option>Verkilambi</option>
+                    <option>Munchirai</option>
+                    <option>Karungal</option>
+                    <option>Palliyadi</option>
+                    <option>Thuckalay</option>
+                    <option>Eraniel</option>
+                    <option>Colachel</option>
+                    <option>Manavalakurichi</option>
+                    <option>Rajakkamangalam</option>
+                    <option>Nagercoil</option>
+                    <option>Edalakudi</option>
+                    <option>Kottaram</option>
+                    <option>Thovalai</option>
+                    <option>Boothapandy</option>
+                </select>
+            </td>
+        </tr>
+        <tr>
+            <td>Loan Amount:</td>
+            <td><input type="number" class="form-control" id="loanAmount" name="loan_amount" required></td>
+        </tr>
+        <tr>
+            <td>Document Type:</td>
+            <td>
+<input type="text"
+       class="form-control"
+       name="document_type"
+       placeholder="Enter Document Type">
+
+            </td>
+        </tr>
+        <tr>
+            <td>Mobile No:</td>
+            <td><input type="tel" class="form-control" name="mobile" pattern="[0-9]{10}" maxlength="10" required></td>
+        </tr>
+        <tr>
+            <td>Fees Amount:</td>
+            <td><input type="number" id="Fees_Amount1" name="amount" class="form-control" required></td>
+        </tr>
+        <tr>
+            <td>Credit:</td>
+            <td><input type="number" class="form-control" name="credit"></td>
+        </tr>
+        <tr>
+            <td>Witness Details:</td>
+            <td class="d-flex gap-2">
+                <input type="text" class="form-control" name="witness1" placeholder="Witness 1" required>
+                <input type="text" class="form-control" name="witness2" placeholder="Witness 2" required>
+            </td>
+        </tr>
+    </table>
+
+<!--    Registration -->
+
+<div class="row">
+    <div class="col-md-6">
+        <div class="box">
+            <h5>Registration & Expenses</h5>
+            <label>Registration Fees:</label>
+            <input type="number" class="form-control mb-2" id="regFees" name="reg_fees" value="300" readonly>
+            <label>OA Fees:</label>
+            <input type="number" class="form-control mb-2" id="oaFees" name="oa_fees" value="100" readonly>
+            <label>Print:</label>
+            <input type="number" class="form-control mb-2" id="print_fee" name="print_fee">
+            <label>Office Print:</label>
+            <input type="number" class="form-control mb-2" id="officePrint" name="office_print" value="100" readonly>
+            <label>Any Other Expense:</label>
+            <input type="number" class="form-control mb-2" id="otherExpense" name="other_expense">
+            <label><b>Total Amount:</b></label>
+            <input type="number" class="form-control" id="totalAmount" name="total_amount" readonly>
+
+        </div>
+            <label>Online:</label>
+            <input type="text" class="form-control mb-2" name="online">
+            <label>Offline:</label>
+            <input type="text" class="form-control mb-2" name="offline">
+    </div>
+
+    <!-- E-PAYMENT BOX -->
+
+    <div class="col-md-6">
+        <div class="box">
+            <h5>E-Payment</h5>
+            <label>Stamp:</label>
+            <input type="number" class="form-control mb-2" id="stamp" name="stamp" readonly>
+            <label>Fees:</label>
+            <input type="number" class="form-control mb-2" id="fees" name="fees" readonly>
+            <label>Com:</label>
+            <input type="number" class="form-control mb-2" id="com" name="com" value="200" readonly>
+            <label>CD:</label>
+            <input type="number" class="form-control mb-2" id="cd" name="cd" value="100" readonly>
+            <label>DW:</label>
+            <input type="number" class="form-control mb-2" id="dw" name="dw" value="10" readonly>
+            <label>Flag:</label>
+            <input type="number" class="form-control mb-2" id="flag" name="flag">
+            <label><b>Total E-Payment:</b></label>
+            <input type="number" class="form-control" id="totalEPayment" name="total_epayment" readonly>
+        </div>
+    </div>
+</div>
+
+    <!-- ACCOUNTING BOXES -->
+
+    <div class="account-box">
+        <div class="account-row">
+            <div class="col">
+                <label>Fees Amount:</label>
+                <input type="number" id="Fees_Amount2" name="fees_amount" class="form-control" readonly>
+            </div>
+            <div class="calc-symbol">-</div>
+            <div class="col">
+                <label>Today Expense:</label>
+                <input type="number" id="todayExpense" name="today_expense" class="form-control" readonly>
+            </div>
+            <div class="calc-symbol">=</div>
+            <div class="col">
+                <label>Total:</label>
+                <input type="number" id="finalTotal" name="total_balance_amount" class="form-control" readonly>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="account-box">
+        <div class="account-row">
+            <div class="col">
+                <label>Old Balance:</label>
+                <input type="number" id="oldBalance" name="old_balance" class="form-control">
+                <textarea id="oldBalanceReason" name="old_balance_reason" class="form-control mt-2" placeholder="Reason for old balance" style="display:none;"></textarea>
+            </div>
+            <div class="calc-symbol">+</div>
+            <div class="col">
+                <label>Today Balance:</label>
+                <input type="number" id="todayBalance" name="today_balance" class="form-control" readonly>
+            </div>
+            <div class="calc-symbol">=</div>
+            <div class="col">
+                <label>Balance:</label>
+                <input type="number" id="balance" name="closing_balance" class="form-control" readonly>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="account-box">
+        <div class="account-row">
+            <div class="col">
+                <label>Today:</label>
+                <input type="number" id="todayOffice" name="office_today_amount" class="form-control" readonly>
+            </div>
+            <div class="col">
+                <label>Total:</label>
+                <input type="number" id="officeTotal" name="office_total_amount" class="form-control" readonly>
+            </div>
+            <div class="col">
+                <label>Office Balance:</label>
+                <input type="number" id="officeBalance" name="office_balance" class="form-control">
+            </div>
+        </div>
+    </div>
+
+    <!-- REMARKS -->
+
+    <p><b>Remarks:</b></p>
+    <textarea name="remarks" class="form-control" rows="2" required></textarea>
+
+    <!-- SIGNATURES -->
+
+    <div class="row mt-4 small">
+        <div class="col-md-6">Prepared By: <input type="text" name="prepared_by" class="form-control d-inline w-50"></div>
+        <div class="col-md-6 text-md-end">Signature: <input type="text" name="signature" class="form-control d-inline w-50"></div>
+    </div>
+
+    <!-- BUTTONS -->
+
+    <div class="form-buttons">
+        <button type="reset" class="btn btn-outline-secondary">Clear</button>
+        <button type="submit" class="btn btn-primary">Submit</button>
+    </div>
+</div>
+</form>
+<hr class="opacity-25">
+
+<div class="d-flex justify-content-center" id="reports">
+    <div class="card premium-card mb-5">
+        <div class="card-body px-4 py-4">
+
+            <div class="text-center mb-4">
+                <h4 class="fw-bold mb-1">Search Reports</h4>
+                <small class="text-muted">Filter reports by branch and date range</small>
+            </div>
+
+            <!-- ✅ SINGLE FORM ONLY -->
+            <form method="GET" action="#reports" class="row g-4 align-items-end justify-content-center">
+
+                <!-- Branch -->
+                <div class="col-md-4">
+                    <label class="form-label small text-uppercase text-muted fw-semibold">
+                        Branch
+                    </label>
+
+                    <select name="branch" class="form-select premium-input">
+                        <option value="all" {% if branch == all or not branch %}selected{% endif %}>
+                            All Branches
+                        </option>
+
+                        {% for b in branches %}
+                            <option value="{{ b }}" {% if branch == b %}selected{% endif %}>
+                                {{ b }}
+                            </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <!-- From Date -->
+                <div class="col-md-3">
+                    <label class="form-label small text-uppercase text-muted fw-semibold">
+                        From Date
+                    </label>
+                    <input type="date" name="from_date"
+                           class="form-control premium-input"
+                           value="{{ from_date }}">
+                </div>
+
+                <!-- To Date -->
+                <div class="col-md-3">
+                    <label class="form-label small text-uppercase text-muted fw-semibold">
+                        To Date
+                    </label>
+                    <input type="date" name="to_date"
+                           class="form-control premium-input"
+                           value="{{ to_date }}">
+                </div>
+
+                <!-- Button -->
+                <div class="col-md-2 d-grid">
+                    <button type="submit" class="btn btn-dark premium-btn">
+                        Search
+                    </button>
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+</div>
+
+<!-- ================== PDF BUTTON ================== -->
+{% if branch and from_date and to_date %}
+<div class="text-center mb-3">
+    <a href="{% url 'branch_print_pdf' %}?branch={{ branch }}&from_date={{ from_date }}&to_date={{ to_date }}"
+   target="_blank" class="btn btn-danger">Download / Print PDF</a>
+
+</div>
+{% endif %}
+
+<!-- ================== RESULTS TABLE ================== -->
+<div class="table-responsive">
+<table class="table table-bordered text-center align-middle">
+    <thead class="table-primary">
+        <tr>
+            <th>Image</th>
+            <th>Name</th>
+            <th>SRO</th>
+            <th>Loan Amount</th>
+            <th>Loan Type</th>
+            <th>Bank</th>
+            <th>Document</th>
+            <th>Mobile</th>
+            <th>Fees Amount</th>
+            <th>Total Expense</th>
+            <th>E-Payment</th>
+            <th>Balance</th>
+            <th>Status</th>
+        </tr>
+    </thead>
+    <tbody>
+    {% for loan in loan_forms %}
+        <tr>
+            <td>
+                <a href="{% url 'loan_image' loan.id %}" target="_blank" class="btn btn-sm btn-success">View Image</a>
+            </td>
+            <td>{{ loan.name }}</td>
+            <td>{{ loan.sub_register_office }}</td>
+            <td>{{ loan.loan_amount }}</td>
+            <td>{{ loan.loan_type }}</td>
+            <td>{{ loan.bank_name }}</td>
+            <td>{{ loan.document_type }}</td>
+            <td>{{ loan.mobile }}</td>
+            <td>{{ loan.fees_amount }}</td>
+            <td>{{ loan.total_amount }}</td>
+            <td>{{ loan.total_epayment }}</td>
+            <td>{{ loan.office_balance }}</td>
+            <td>{{ loan.status }}</td>
+        </tr>
+    {% empty %}
+        <tr><td colspan="13">No records found</td></tr>
+    {% endfor %}
+    </tbody>
+</table>
+</div>
+
+<script src="{% static 'finance/script.js' %}" defer></script>
+
+</body>
+</html>
